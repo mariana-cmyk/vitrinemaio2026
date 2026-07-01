@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendas na Vitrine G30 - Maio 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100 min-h-screen">
+
+    <!-- Top Navigation / Header -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- SVG Logo representing G30 -->
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-indigo-500/20">
+                    G
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-tight">Vitrine G30</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Portal de Performance de Vendas</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">
+                    <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5 animate-pulse"></span>
+                    Maio 2026
+                </span>
+                
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition" title="Alternar Tema">
+                    <!-- Sun Icon -->
+                    <svg id="theme-sun" class="w-5 h-5 text-amber-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg id="theme-moon" class="w-5 h-5 text-slate-700 dark:text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Welcome banner -->
+        <div class="bg-gradient-to-r from-brand-900 to-indigo-950 rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-brand-900/10">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="relative z-10 space-y-2 max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-indigo-300">Relatório Consolidado</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Vendas na Vitrine G30</h2>
+                <p class="text-indigo-200 text-sm sm:text-base leading-relaxed">
+                    Acompanhamento detalhado das transações, repasses e margens estimadas de veículos arrematados em maio de 2026 nas filiais do grupo.
+                </p>
+            </div>
+            <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-indigo-500/20 blur-2xl"></div>
+        </div>
+
+        <!-- Quick Filters Menu & Search -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="flex flex-wrap gap-2 w-full md:w-auto" id="branch-filters">
+                <button onclick="filterByBranch('All')" class="branch-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-indigo-600 text-white shadow-md shadow-indigo-500/10" data-branch="All">
+                    Todas as Filiais
+                </button>
+                <!-- Generated Dynamically via JS -->
+            </div>
+            
+            <div class="relative w-full md:w-80">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </span>
+                <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Buscar por veículo ou comprador..." class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition border-0 text-slate-800 dark:text-slate-100">
+            </div>
+        </div>
+
+        <!-- Key Metrics Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Total de Vendas -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-100 dark:border-slate-800/80 hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Quantidade de Vendas</span>
+                    <div class="p-2 bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </div>
+                </div>
+                <div class="mt-4 flex items-baseline">
+                    <span class="text-3xl font-extrabold tracking-tight" id="kpi-total-sales">0</span>
+                    <span class="ml-2 text-xs font-semibold text-slate-400">veículos</span>
+                </div>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Arrematados no período</p>
+            </div>
+
+            <!-- Volume Financeiro Compra -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-100 dark:border-slate-800/80 hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total de Custos de Compra</span>
+                    <div class="p-2 bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="kpi-total-purchase">R$ 0,00</span>
+                </div>
+                <p class="text-xs text-rose-500 mt-2 font-medium" id="kpi-total-expenses">Gastos em reparos: R$ 0,00</p>
+            </div>
+
+            <!-- Total FIPE/Avaliação -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-100 dark:border-slate-800/80 hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Avaliação Estimada (FIPE)</span>
+                    <div class="p-2 bg-blue-100 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="kpi-total-fipe">R$ 0,00</span>
+                </div>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-2">Valor FIPE referência acumulado</p>
+            </div>
+
+            <!-- Margem Bruta Estimada -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-100 dark:border-slate-800/80 hover:shadow-md transition">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Margem Bruta (FIPE - Custo)</span>
+                    <div class="p-2 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tracking-tight" id="kpi-total-margin">R$ 0,00</span>
+                </div>
+                <p class="text-xs text-emerald-500 mt-2 font-medium" id="kpi-margin-percentage">0% de margem média</p>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Chart - Financial Overview per Vehicle -->
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-100 dark:border-slate-800/80">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-slate-800 dark:text-slate-100">Comparativo por Veículo (Compra + Gastos vs FIPE)</h3>
+                    <span class="text-xs text-slate-400">Valores em R$</span>
+                </div>
+                <div class="relative h-80">
+                    <canvas id="financialChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Chart - Sales Distribution and Mini Ranking -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-6 shadow-sm border border-slate-100 dark:border-slate-800/80 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-bold text-slate-800 dark:text-slate-100 mb-4">Vendas por Filial</h3>
+                    <div class="relative h-56 flex items-center justify-center">
+                        <canvas id="branchChart"></canvas>
+                    </div>
+                </div>
+                <div class="mt-6 border-t border-slate-100 dark:border-slate-800 pt-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Resumo de Impostos / Taxas</h4>
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-slate-500">Taxa p/ Transação (Média):</span>
+                        <span class="font-bold text-rose-500">R$ 1.020,98</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm mt-1">
+                        <span class="text-slate-500">Acumulado Taxas:</span>
+                        <span class="font-bold text-slate-800 dark:text-white" id="tax-aggregate">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Sales Table Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800/80 overflow-hidden">
+            <div class="p-6 border-b border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h3 class="font-extrabold text-lg text-slate-800 dark:text-slate-100">Transações e Vendas Registradas</h3>
+                    <p class="text-xs text-slate-400">Listagem de veículos adquiridos e faturados</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="exportToCSV()" class="inline-flex items-center px-3 py-1.5 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold transition">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Exportar CSV
+                    </button>
+                    <button onclick="openSimulationModal()" class="inline-flex items-center px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition shadow-md shadow-indigo-500/10">
+                        <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+                        Nova Simulação
+                    </button>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-xs font-bold uppercase border-b border-slate-100 dark:border-slate-800">
+                            <th class="py-3.5 px-6">ID Transação</th>
+                            <th class="py-3.5 px-6">Veículo / Detalhes</th>
+                            <th class="py-3.5 px-6">Origem / Filial</th>
+                            <th class="py-3.5 px-6">Valores Compra</th>
+                            <th class="py-3.5 px-6">Margem Estimada (FIPE)</th>
+                            <th class="py-3.5 px-6">Comprador</th>
+                            <th class="py-3.5 px-6 text-right">Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-table-body" class="divide-y divide-slate-100 dark:divide-slate-800/60 text-sm">
+                        <!-- Filled Dynamically with JS -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Empty Results message if searching yields nothing -->
+            <div id="no-results-msg" class="hidden p-8 text-center text-slate-400">
+                <p>Nenhuma venda encontrada correspondente aos termos de busca.</p>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Modal: Detalhes Completos da Transação -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="p-6 bg-gradient-to-r from-brand-900 to-indigo-950 text-white flex justify-between items-center">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-300" id="modal-branch-badge">Filial</span>
+                    <h4 class="text-xl font-extrabold" id="modal-vehicle-title">Strada Volcano</h4>
+                </div>
+                <button onclick="closeModal()" class="text-white/80 hover:text-white bg-white/10 p-2 rounded-lg transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <!-- Scrollable Content -->
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-6 text-slate-800 dark:text-slate-100">
+                <!-- ID and Status -->
+                <div class="grid grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase font-semibold">ID do Lote</p>
+                        <p class="font-bold text-base" id="modal-deal-id">00000</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 uppercase font-semibold">Status de Repasse</p>
+                        <p class="inline-flex items-center px-2 py-0.5 mt-1 rounded text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-400">
+                            Faturado / Pago
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Financial Section -->
+                <div>
+                    <h5 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3 border-b border-slate-100 dark:border-slate-800 pb-1">Composição de Valores</h5>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg">
+                            <span class="text-xs text-slate-400 block font-medium">Valor Compra</span>
+                            <span class="font-extrabold text-base" id="modal-purchase-val">R$ 0,00</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg">
+                            <span class="text-xs text-slate-400 block font-medium">Gastos Adicionais</span>
+                            <span class="font-extrabold text-base text-amber-600 dark:text-amber-400" id="modal-expenses-val">R$ 0,00</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg">
+                            <span class="text-xs text-slate-400 block font-medium">Referência FIPE</span>
+                            <span class="font-extrabold text-base text-blue-600 dark:text-blue-400" id="modal-fipe-val">R$ 0,00</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-lg">
+                            <span class="text-xs text-slate-400 block font-medium">Margem vs FIPE</span>
+                            <span class="font-extrabold text-base text-emerald-600 dark:text-emerald-400" id="modal-margin-val">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seller bank details -->
+                <div>
+                    <h5 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3 border-b border-slate-100 dark:border-slate-800 pb-1">Metadados de Pagamento (Grupo G30)</h5>
+                    <div class="space-y-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">CNPJ / CPF Filial:</span>
+                            <span class="font-semibold" id="modal-branch-cnpj">00.000.000/0000-00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Banco / Conta:</span>
+                            <span class="font-mono font-semibold" id="modal-bank-info">Banco 341 - Ag 0000 / CC 0000-0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Comprador Final:</span>
+                            <span class="font-semibold" id="modal-buyer-name">N/A</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">Taxa Administrativa:</span>
+                            <span class="font-semibold text-rose-500" id="modal-fee-val">R$ 1.020,98</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chronology & Logistics -->
+                <div>
+                    <h5 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-3 border-b border-slate-100 dark:border-slate-800 pb-1">Histórico & Linha de Tempo</h5>
+                    <div class="relative pl-6 border-l border-indigo-500/30 space-y-4 text-xs sm:text-sm">
+                        <!-- Node 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[29px] top-1 w-3 h-3 bg-indigo-600 rounded-full border-2 border-white dark:border-slate-900"></span>
+                            <p class="font-bold">Cadastro & Início do Processo</p>
+                            <p class="text-slate-400 text-xs" id="modal-timeline-cad">--/--/--</p>
+                        </div>
+                        <!-- Node 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[29px] top-1 w-3 h-3 bg-amber-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+                            <p class="font-bold">Abertura e Encerramento de Propostas</p>
+                            <p class="text-slate-400 text-xs" id="modal-timeline-bidding">Lances em --/--/--</p>
+                            <p class="text-xs text-indigo-500 mt-0.5" id="modal-timeline-duration">Duração total da avaliação: --m --s</p>
+                        </div>
+                        <!-- Node 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[29px] top-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+                            <p class="font-bold">Pagamento Confirmado</p>
+                            <p class="text-slate-400 text-xs" id="modal-timeline-payment">Compensado em --/--/--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 text-right">
+                <button onclick="closeModal()" class="px-5 py-2 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded-lg text-sm font-semibold transition">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar Simulação -->
+    <div id="simulation-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 flex flex-col max-h-[95vh]">
+            <div class="p-6 bg-gradient-to-r from-brand-900 to-indigo-950 text-white flex justify-between items-center">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Ferramenta Interativa</span>
+                    <h4 class="text-xl font-extrabold">Simular Nova Venda</h4>
+                </div>
+                <button onclick="closeSimulationModal()" class="text-white/80 hover:text-white bg-white/10 p-2 rounded-lg transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <form onsubmit="handleSimulationSubmit(event)" class="p-6 overflow-y-auto custom-scrollbar space-y-4 text-slate-800 dark:text-slate-100">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Filial</label>
+                        <select id="sim-branch" required class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-indigo-500 text-sm">
+                            <option value="Londrina/PR">Londrina/PR</option>
+                            <option value="Ribeirão Preto/SP">Ribeirão Preto/SP</option>
+                            <option value="Goiânia/GO">Goiânia/GO</option>
+                            <option value="Campinas/SP">Campinas/SP</option>
+                            <option value="Botucatu/SP">Botucatu/SP</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Veículo / Modelo</label>
+                        <input type="text" id="sim-vehicle" required placeholder="Ex: Corolla XEi" class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-indigo-500 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Valor Compra (R$)</label>
+                        <input type="number" step="0.01" id="sim-purchase" required placeholder="65000" class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-indigo-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Gastos Reparos (R$)</label>
+                        <input type="number" step="0.01" id="sim-expenses" value="0" placeholder="0" class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-indigo-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">FIPE (R$)</label>
+                        <input type="number" step="0.01" id="sim-fipe" required placeholder="75000" class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-indigo-500 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Comprador</label>
+                        <input type="text" id="sim-buyer" required placeholder="Ex: Multimarcas EIRELI" class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-indigo-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Operador</label>
+                        <input type="text" id="sim-operator" value="PETRYCK LUIZ AAV" class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-indigo-500 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Data Pagamento</label>
+                    <input type="date" id="sim-date" required class="w-full p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border-0 focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+
+                <div class="bg-indigo-50 dark:bg-indigo-950/20 p-4 rounded-xl border border-indigo-100 dark:border-indigo-900/40 text-xs text-slate-500 dark:text-indigo-300">
+                    <p class="font-bold mb-1">Nota da Simulação:</p>
+                    <p>Esta transação será integrada temporariamente ao dashboard em memória para visualização, recalculando todos os cards e gráficos dinamicamente.</p>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <button type="button" onclick="closeSimulationModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold transition">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition shadow-md shadow-indigo-500/10">
+                        Adicionar Transação
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main JS Operations -->
+    <script>
+        // Core Data Array initialized with real dataset provided
+        const rawSalesData = [
+            {
+                id: "22196298",
+                filial: "Londrina/PR",
+                cnpjFilial: "01.279.255/0001-06",
+                banco: "341 - Itaú",
+                tipoConta: "CHECKING",
+                agencia: "4019",
+                conta: "23954-2",
+                cnpjConta: "01.279.255/0001-06",
+                operador: "PETRYCK LUIZ AAV",
+                codigo: "SFG9F16",
+                veiculo: "STRADA 1.3 FIREFLY FLEX VOLCANO CD MANUAL",
+                ano: "2024/2024",
+                dataCadastro: "07/05/2026",
+                valorCompra: 99500.00,
+                gastos: 2800.00,
+                fipe: 111745.00,
+                dataInicioLance: "08/05/2026 18:00:00",
+                dataFimLance: "08/05/2026 18:32:29",
+                comprador: "PORTAL COMERCIO DE VEICULOS EIRELI",
+                dataPagamento: "11/05/2026",
+                taxa: 1020.98
+            },
+            {
+                id: "22196299",
+                filial: "Ribeirão Preto/SP",
+                cnpjFilial: "33.575.638/0001-00",
+                banco: "341 - Itaú",
+                tipoConta: "CHECKING",
+                agencia: "2129",
+                conta: "15205-0",
+                cnpjConta: "33.575.638/0001-00",
+                operador: "PETRYCK LUIZ AAV",
+                codigo: "EPC5F79",
+                veiculo: "CITY LX-AT 1.5 16V (FLEX)",
+                ano: "2009/2010",
+                dataCadastro: "12/05/2026 11:39:18",
+                valorCompra: 36500.00,
+                gastos: 0.00,
+                fipe: 43866.00,
+                dataInicioLance: "13/05/2026 09:50:00",
+                dataFimLance: "13/05/2026 09:51:36",
+                comprador: "SCUDERIA MOTORS COMERCIO DE VEICULOS EIRELI",
+                dataPagamento: "13/05/2026",
+                taxa: 1020.98
+            },
+            {
+                id: "22275613",
+                filial: "Londrina/PR",
+                cnpjFilial: "01.279.255/0001-06",
+                banco: "341 - Itaú",
+                tipoConta: "CHECKING",
+                agencia: "4019",
+                conta: "23954-2",
+                cnpjConta: "01.279.255/0001-06",
+                operador: "PETRYCK LUIZ AAV",
+                codigo: "QWX4E35",
+                veiculo: "VERSA 1.6 16V FLEXSTART SV 4P XTRONIC",
+                ano: "2019/2020",
+                dataCadastro: "12/05/2026 11:39:18",
+                valorCompra: 55000.00,
+                gastos: 2200.00,
+                fipe: 65024.00,
+                dataInicioLance: "13/05/2026 09:50:00",
+                dataFimLance: "13/05/2026 09:51:36",
+                comprador: "FIGUEIREDO & PEREIRA LTDA",
+                dataPagamento: "13/05/2026",
+                taxa: 1020.98
+            },
+            {
+                id: "22347258",
+                filial: "Goiânia/GO",
+                cnpjFilial: "40.438.206/0001-12",
+                banco: "756 - Sicoob",
+                tipoConta: "CHECKING",
+                agencia: "3054",
+                conta: "322175-0",
+                cnpjConta: "40.438.206/0001-12",
+                operador: "PETRYCK LUIZ AAV",
+                codigo: "SHV3B70",
+                veiculo: "ONIX 1.0 FLEX LT MANUAL",
+                ano: "2023/2024",
+                dataCadastro: "18/05/2026 09:15:30",
+                valorCompra: 53000.00,
+                gastos: 1250.00,
+                fipe: 69666.00,
+                dataInicioLance: "19/05/2026 09:00:00",
+                dataFimLance: "19/05/2026 09:14:05",
+                comprador: "R C FERREIRA INTERMEDIACOES",
+                dataPagamento: "21/05/2026",
+                taxa: 1020.98
+            },
+            {
+                id: "22418955",
+                filial: "Campinas/SP",
+                cnpjFilial: "61.591.522/0001-08",
+                banco: "336 - C6 Bank",
+                tipoConta: "CHECKING",
+                agencia: "0001",
+                conta: "42014790-0",
+                cnpjConta: "61.591.522/0001-08",
+                operador: "PETRYCK LUIZ AAV",
+                codigo: "RFU7D56",
+                veiculo: "VIRTUS 1.0 200 TSI COMFORTLINE AUTOMÁTICO",
+                ano: "2020/2021",
+                dataCadastro: "22/05/2026 09:19:01",
+                valorCompra: 67000.00,
+                gastos: 300.00,
+                fipe: 78905.00,
+                dataInicioLance: "25/05/2026 09:00:00",
+                dataFimLance: "25/05/2026 09:13:56",
+                comprador: "TUCA MULTIMARCAS LTDA",
+                dataPagamento: "26/05/2026",
+                taxa: 1020.98
+            },
+            {
+                id: "22418956",
+                filial: "Botucatu/SP",
+                cnpjFilial: "21.484.207/0001-59",
+                banco: "237 - Bradesco",
+                tipoConta: "CHECKING",
+                agencia: "1241",
+                conta: "15262-5",
+                cnpjConta: "21.484.207/0001-59",
+                operador: "PETRYCK LUIZ AAV",
+                codigo: "HKU2B79",
+                veiculo: "S10 2.8 EXECUTIVE 4X2 CD 12V TURBO DIESEL MANUAL",
+                ano: "2009/2010",
+                dataCadastro: "27/05/2026 09:31:45",
+                valorCompra: 48000.00,
+                gastos: 0.00,
+                fipe: 67001.00,
+                dataInicioLance: "28/05/2026 09:00:00",
+                dataFimLance: "28/05/2026 09:14:57",
+                comprador: "CHEFECAR MULTIMARCAS LTDA",
+                dataPagamento: "28/05/2026",
+                taxa: 1020.98
+            }
+        ];
+
+        // Global Variables
+        let currentFilterBranch = "All";
+        let searchQuery = "";
+        let financialChartInstance = null;
+        let branchChartInstance = null;
+
+        // Formatter functions
+        function formatBRL(val) {
+            return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
+        }
+
+        // Calculate custom auction duration from start/end dates
+        function parseDuration(startStr, endStr) {
+            if (!startStr || !endStr) return "N/D";
+            // Helper parsing 'DD/MM/YYYY HH:mm:ss'
+            const parts1 = startStr.split(' ');
+            const parts2 = endStr.split(' ');
+            if (parts1.length < 2 || parts2.length < 2) return "Curta Duração";
+            
+            const d1 = parts1[0].split('/');
+            const t1 = parts1[1].split(':');
+            const d2 = parts2[0].split('/');
+            const t2 = parts2[1].split(':');
+            
+            const date1 = new Date(d1[2], d1[1]-1, d1[0], t1[0], t1[1], t1[2]);
+            const date2 = new Date(d2[2], d2[1]-1, d2[0], t2[0], t2[1], t2[2]);
+            
+            const diffSeconds = Math.abs((date2 - date1) / 1000);
+            if (diffSeconds < 60) return `${diffSeconds}s`;
+            
+            const minutes = Math.floor(diffSeconds / 60);
+            const remainingSecs = Math.floor(diffSeconds % 60);
+            return `${minutes}m ${remainingSecs}s`;
+        }
+
+        // Initialize App UI
+        window.addEventListener('load', () => {
+            initFilters();
+            renderDashboard();
+            
+            // Check system preference dark-mode
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+                toggleSunMoon(true);
+            }
+        });
+
+        // Toggle Dark/Light Mode
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            toggleSunMoon(isDark);
+            
+            // Update Charts on Theme Change
+            if (financialChartInstance) {
+                financialChartInstance.options.scales.x.grid.color = isDark ? '#334155' : '#e2e8f0';
+                financialChartInstance.options.scales.y.grid.color = isDark ? '#334155' : '#e2e8f0';
+                financialChartInstance.options.plugins.legend.labels.color = isDark ? '#f8fafc' : '#0f172a';
+                financialChartInstance.update();
+            }
+        }
+
+        function toggleSunMoon(isDark) {
+            const sun = document.getElementById('theme-sun');
+            const moon = document.getElementById('theme-moon');
+            if (isDark) {
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            }
+        }
+
+        // Generate dynamic Unique Filiais list
+        function initFilters() {
+            const branches = ["All", ...new Set(rawSalesData.map(item => item.filial))];
+            const filterContainer = document.getElementById('branch-filters');
+            filterContainer.innerHTML = ''; // reset container
+            
+            branches.forEach(branch => {
+                const isAll = branch === "All";
+                const label = isAll ? "Todas as Filiais" : branch.split('/')[0];
+                const activeClasses = isAll 
+                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/10" 
+                    : "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300";
+                
+                const btn = document.createElement('button');
+                btn.className = `branch-btn px-4 py-2 rounded-lg text-sm font-semibold transition ${activeClasses}`;
+                btn.setAttribute('data-branch', branch);
+                btn.textContent = label;
+                btn.onclick = () => filterByBranch(branch);
+                filterContainer.appendChild(btn);
+            });
+        }
+
+        // Filter and Search Action Trigger
+        function filterByBranch(branch) {
+            currentFilterBranch = branch;
+            
+            // Update filter buttons styling
+            document.querySelectorAll('.branch-btn').forEach(btn => {
+                const b = btn.getAttribute('data-branch');
+                if (b === branch) {
+                    btn.className = "branch-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-indigo-600 text-white shadow-md shadow-indigo-500/10";
+                } else {
+                    btn.className = "branch-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300";
+                }
+            });
+            
+            renderDashboard();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('search-input').value.toLowerCase();
+            renderDashboard();
+        }
+
+        // Core Render Function
+        function renderDashboard() {
+            // Filter Dataset
+            const filteredData = rawSalesData.filter(item => {
+                const matchBranch = (currentFilterBranch === "All" || item.filial === currentFilterBranch);
+                const matchSearch = item.veiculo.toLowerCase().includes(searchQuery) || 
+                                    item.comprador.toLowerCase().includes(searchQuery) ||
+                                    item.filial.toLowerCase().includes(searchQuery);
+                return matchBranch && matchSearch;
+            });
+
+            // Perform Analytics Computations
+            let totalSales = filteredData.length;
+            let totalPurchase = 0;
+            let totalExpenses = 0;
+            let totalFipe = 0;
+            let totalTax = 0;
+
+            filteredData.forEach(item => {
+                totalPurchase += item.valorCompra;
+                totalExpenses += item.gastos;
+                totalFipe += item.fipe;
+                totalTax += item.taxa;
+            });
+
+            const totalInvestment = totalPurchase + totalExpenses;
+            const totalMargin = totalFipe - totalInvestment;
+            const marginPercentage = totalInvestment > 0 ? (totalMargin / totalInvestment) * 100 : 0;
+
+            // Update KPIs Text in View
+            document.getElementById('kpi-total-sales').textContent = totalSales;
+            document.getElementById('kpi-total-purchase').textContent = formatBRL(totalPurchase);
+            document.getElementById('kpi-total-expenses').textContent = `Gastos adicionais (preparações): ${formatBRL(totalExpenses)}`;
+            document.getElementById('kpi-total-fipe').textContent = formatBRL(totalFipe);
+            document.getElementById('kpi-total-margin').textContent = formatBRL(totalMargin);
+            document.getElementById('kpi-margin-percentage').textContent = `+${marginPercentage.toFixed(1)}% Margem s/ Custo Realizado`;
+            document.getElementById('tax-aggregate').textContent = formatBRL(totalTax);
+
+            // Populate the detailed Sales Table
+            const tableBody = document.getElementById('sales-table-body');
+            tableBody.innerHTML = '';
+            
+            if (filteredData.length === 0) {
+                document.getElementById('no-results-msg').classList.remove('hidden');
+            } else {
+                document.getElementById('no-results-msg').classList.add('hidden');
+                
+                filteredData.forEach(item => {
+                    const rowMargin = item.fipe - (item.valorCompra + item.gastos);
+                    const marginPct = ((rowMargin / (item.valorCompra + item.gastos)) * 100).toFixed(1);
+
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition border-b border-slate-100 dark:border-slate-800/50";
+                    tr.innerHTML = `
+                        <td class="py-4 px-6 font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                            #${item.id}
+                        </td>
+                        <td class="py-4 px-6">
+                            <div class="font-extrabold text-slate-800 dark:text-slate-100">${item.veiculo}</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Ano: ${item.ano} | Placa: <span class="font-mono uppercase">${item.codigo}</span></div>
+                        </td>
+                        <td class="py-4 px-6 font-medium text-slate-600 dark:text-slate-300">
+                            ${item.filial}
+                        </td>
+                        <td class="py-4 px-6">
+                            <div class="font-bold text-slate-800 dark:text-white">${formatBRL(item.valorCompra)}</div>
+                            <div class="text-xs text-amber-600 dark:text-amber-400">Gastos: +${formatBRL(item.gastos)}</div>
+                        </td>
+                        <td class="py-4 px-6">
+                            <div class="font-bold text-emerald-600 dark:text-emerald-400">+${formatBRL(rowMargin)}</div>
+                            <div class="text-xs text-slate-400">FIPE: ${formatBRL(item.fipe)} (${marginPct}%)</div>
+                        </td>
+                        <td class="py-4 px-6 text-slate-500 dark:text-slate-400 text-xs font-semibold max-w-[150px] truncate" title="${item.comprador}">
+                            ${item.comprador}
+                        </td>
+                        <td class="py-4 px-6 text-right">
+                            <button onclick="openDetailsModal('${item.id}')" class="inline-flex items-center px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/50 dark:text-indigo-300 rounded-lg text-xs font-bold transition">
+                                Ver Ficha
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+
+            // Render Charts with up to date context
+            updateCharts(filteredData);
+        }
+
+        // Charts update logic
+        function updateCharts(data) {
+            const isDark = document.documentElement.classList.contains('dark');
+            const primaryColor = '#4f46e5'; // Indigo 600
+            const secondaryColor = '#06b6d4'; // Cyan 500
+            const amberColor = '#f59e0b'; // Amber 500
+            
+            // 1. Bar Chart: Comparativo de Compra x FIPE
+            const carLabels = data.map(item => item.veiculo.split(' ')[0] + ' ' + (item.veiculo.split(' ')[1] || ''));
+            const costData = data.map(item => item.valorCompra + item.gastos);
+            const fipeData = data.map(item => item.fipe);
+
+            if (financialChartInstance) financialChartInstance.destroy();
+
+            const ctx1 = document.getElementById('financialChart').getContext('2d');
+            financialChartInstance = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: carLabels,
+                    datasets: [
+                        {
+                            label: 'Custo Total (Compra + Gastos)',
+                            data: costData,
+                            backgroundColor: 'rgba(239, 68, 68, 0.85)', // Rose Red
+                            borderRadius: 6,
+                        },
+                        {
+                            label: 'Referência Tabela FIPE',
+                            data: fipeData,
+                            backgroundColor: 'rgba(79, 70, 229, 0.85)', // Indigo
+                            borderRadius: 6,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            grid: { color: isDark ? '#334155' : '#e2e8f0' },
+                            ticks: { color: isDark ? '#94a3b8' : '#475569' }
+                        },
+                        y: {
+                            grid: { color: isDark ? '#334155' : '#e2e8f0' },
+                            ticks: { 
+                                color: isDark ? '#94a3b8' : '#475569',
+                                callback: value => 'R$ ' + value.toLocaleString('pt-BR')
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: isDark ? '#f8fafc' : '#0f172a' }
+                        }
+                    }
+                }
+            });
+
+            // 2. Branch distribution chart
+            const branchCounts = {};
+            data.forEach(item => {
+                branchCounts[item.filial] = (branchCounts[item.filial] || 0) + 1;
+            });
+
+            if (branchChartInstance) branchChartInstance.destroy();
+
+            const ctx2 = document.getElementById('branchChart').getContext('2d');
+            branchChartInstance = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(branchCounts).map(b => b.split('/')[0]),
+                    datasets: [{
+                        data: Object.values(branchCounts),
+                        backgroundColor: [
+                            'rgba(79, 70, 229, 0.85)',
+                            'rgba(14, 165, 233, 0.85)',
+                            'rgba(16, 185, 129, 0.85)',
+                            'rgba(245, 158, 11, 0.85)',
+                            'rgba(236, 72, 153, 0.85)',
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: isDark ? '#f8fafc' : '#0f172a' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Open transaction modal
+        function openDetailsModal(id) {
+            const item = rawSalesData.find(d => d.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-branch-badge').textContent = item.filial;
+            document.getElementById('modal-vehicle-title').textContent = `${item.veiculo} (${item.ano})`;
+            document.getElementById('modal-deal-id').textContent = `#${item.id}`;
+            document.getElementById('modal-purchase-val').textContent = formatBRL(item.valorCompra);
+            document.getElementById('modal-expenses-val').textContent = formatBRL(item.gastos);
+            document.getElementById('modal-fipe-val').textContent = formatBRL(item.fipe);
+            document.getElementById('modal-fee-val').textContent = formatBRL(item.taxa);
+            
+            const totalCusto = item.valorCompra + item.gastos;
+            const rowMargin = item.fipe - totalCusto;
+            document.getElementById('modal-margin-val').textContent = formatBRL(rowMargin);
+            
+            document.getElementById('modal-branch-cnpj').textContent = item.cnpjFilial;
+            document.getElementById('modal-bank-info').textContent = `Banco: ${item.banco} | Agência: ${item.agencia} | Conta: ${item.conta}`;
+            document.getElementById('modal-buyer-name').textContent = item.comprador;
+            
+            // Set timelines
+            document.getElementById('modal-timeline-cad').textContent = item.dataCadastro;
+            document.getElementById('modal-timeline-bidding').textContent = `Das ${item.dataInicioLance.split(' ')[1]} até as ${item.dataFimLance.split(' ')[1]} de ${item.dataInicioLance.split(' ')[0]}`;
+            
+            const duration = parseDuration(item.dataInicioLance, item.dataFimLance);
+            document.getElementById('modal-timeline-duration').textContent = `Duração total da avaliação na Vitrine G30: ${duration}`;
+            document.getElementById('modal-timeline-payment').textContent = `Compensado e repassado em ${item.dataPagamento}`;
+
+            document.getElementById('details-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('details-modal').classList.add('hidden');
+        }
+
+        // Simulation Modal Handlers
+        function openSimulationModal() {
+            // Set default date as today
+            const todayStr = new Date().toISOString().substring(0, 10);
+            document.getElementById('sim-date').value = todayStr;
+            document.getElementById('simulation-modal').classList.remove('hidden');
+        }
+
+        function closeSimulationModal() {
+            document.getElementById('simulation-modal').classList.add('hidden');
+        }
+
+        function handleSimulationSubmit(event) {
+            event.preventDefault();
+
+            const randomId = Math.floor(22000000 + Math.random() * 900000).toString();
+            const filial = document.getElementById('sim-branch').value;
+            const veiculo = document.getElementById('sim-vehicle').value.toUpperCase();
+            const valorCompra = parseFloat(document.getElementById('sim-purchase').value);
+            const gastos = parseFloat(document.getElementById('sim-expenses').value) || 0;
+            const fipe = parseFloat(document.getElementById('sim-fipe').value);
+            const comprador = document.getElementById('sim-buyer').value.toUpperCase();
+            const operador = document.getElementById('sim-operator').value;
+            const rawDate = document.getElementById('sim-date').value;
+            
+            // Format input date from YYYY-MM-DD to DD/MM/YYYY
+            const dateParts = rawDate.split('-');
+            const dataPagamento = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+
+            const newSale = {
+                id: randomId,
+                filial: filial,
+                cnpjFilial: "00.000.000/0000-00",
+                banco: "341 - Itaú (Simulado)",
+                tipoConta: "CHECKING",
+                agencia: "0001",
+                conta: "99999-9",
+                cnpjConta: "00.000.000/0000-00",
+                operador: operador,
+                codigo: "SIM" + Math.floor(Math.random() * 100),
+                veiculo: veiculo,
+                ano: "2024/2025",
+                dataCadastro: `${dataPagamento} 09:00:00`,
+                valorCompra: valorCompra,
+                gastos: gastos,
+                fipe: fipe,
+                dataInicioLance: `${dataPagamento} 10:00:00`,
+                dataFimLance: `${dataPagamento} 10:15:00`,
+                comprador: comprador,
+                dataPagamento: dataPagamento,
+                taxa: 1020.98
+            };
+
+            // Inject to local state array
+            rawSalesData.push(newSale);
+            
+            // Re-render UI & reset branch selection to All
+            initFilters();
+            currentFilterBranch = "All";
+            renderDashboard();
+            closeSimulationModal();
+        }
+
+        // Export as CSV File formatted safely
+        function exportToCSV() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "ID;Veiculo;Filial;Valor Compra;Gastos;FIPE;Margem;Comprador;Data Pagamento\n";
+
+            rawSalesData.forEach(item => {
+                const margin = item.fipe - (item.valorCompra + item.gastos);
+                const row = [
+                    item.id,
+                    `"${item.veiculo}"`,
+                    `"${item.filial}"`,
+                    item.valorCompra.toFixed(2),
+                    item.gastos.toFixed(2),
+                    item.fipe.toFixed(2),
+                    margin.toFixed(2),
+                    `"${item.comprador}"`,
+                    item.dataPagamento
+                ].join(";");
+                csvContent += row + "\n";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Vendas_Vitrine_G30_Maio_2026.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
